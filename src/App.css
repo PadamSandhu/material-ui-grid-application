@@ -1,0 +1,12 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f0f4f8;
+  color: #102a43;
+  -webkit-font-smoothing: antialiased;
+}

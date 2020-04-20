@@ -1,0 +1,51 @@
+digraph MaterialUIGridApp {
+  rankdir=TB;
+  bgcolor="#fafafa";
+  pad="0.35";
+  nodesep=0.55;
+  ranksep=0.65;
+  fontname="Arial";
+  node [fontname="Arial", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#3f51b5", fontcolor="#1a237e", penwidth=1.4];
+  edge [fontname="Arial", fontsize=9, color="#455a64", fontcolor="#37474f"];
+
+  subgraph cluster_domain {
+    label="State & Domain (src/domain)";
+    labeljust="l";
+    style="rounded,filled";
+    fillcolor="#e8eaf6";
+    color="#3f51b5";
+    fontcolor="#1a237e";
+    fontsize=11;
+
+    state [label="App.js State\ntopology | selectedNodeId", fillcolor="#ffffff", color="#3f51b5"];
+    domain [label="topologyData.js\ngridQuery.js + validation.js", fillcolor="#ffffff", color="#3f51b5"];
+  }
+
+  subgraph cluster_ui {
+    label="Material-UI v4 Panels";
+    labeljust="l";
+    margin="16";
+    style="rounded,filled";
+    fillcolor="#e0f2f1";
+    color="#00796b";
+    fontcolor="#004d40";
+    fontsize=11;
+
+    service_grid [label="ServiceDataGrid\n(MUI v4 Table + Search)", fillcolor="#ffffff", color="#00796b", fontcolor="#004d40"];
+    force_graph [label="ForceTopologyGraph\n(d3-force: 160 ticks)", fillcolor="#ffffff", color="#00796b", fontcolor="#004d40"];
+    inspector [label="NodeInspectorCard &\nNodeCreationForm", fillcolor="#ffffff", color="#00796b", fontcolor="#004d40"];
+  }
+
+  eb [label="ErrorBoundary\nWraps Each Panel", fillcolor="#ffebee", color="#c62828", fontcolor="#b71c1c"];
+
+  state -> domain [label="normalize / filter", color="#3f51b5"];
+  domain -> service_grid [label="rows", color="#00796b"];
+  domain -> force_graph [label="nodes & links", color="#00796b"];
+  state -> inspector [label="selectedNodeId", color="#3f51b5"];
+  service_grid -> state [label="select", style=dashed, constraint=false, color="#5c6bc0"];
+  force_graph -> state [label="select", style=dashed, constraint=false, color="#26a69a"];
+  inspector -> domain [label="add node", style=dashed, constraint=false, color="#26a69a"];
+  service_grid -> eb [style=dotted, dir=back, color="#c62828", label="isolates"];
+  force_graph -> eb [style=dotted, dir=back, color="#c62828"];
+  inspector -> eb [style=dotted, dir=back, color="#c62828"];
+}
